@@ -1,0 +1,220 @@
+# Love-pratikshya
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love Pratikshya ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e, #ff4b5c);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 25px;
+    margin: 30px auto;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    backdrop-filter: blur(10px);
+}
+
+/* Typing text */
+#typing {
+    font-size: 18px;
+    min-height: 120px;
+}
+
+/* Buttons */
+button {
+    padding: 12px 20px;
+    border-radius: 20px;
+    border: none;
+    background: #ff4b5c;
+    color: white;
+    margin: 8px;
+    cursor: pointer;
+}
+
+/* Gift */
+.gift {
+    width: 100px;
+    height: 100px;
+    background: red;
+    margin: 20px auto;
+    position: relative;
+    border-radius: 10px;
+}
+.gift:before, .gift:after {
+    content: "";
+    position: absolute;
+    background: gold;
+}
+.gift:before {
+    width: 20px;
+    height: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.gift:after {
+    height: 20px;
+    width: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.message {
+    display: none;
+}
+
+/* Popup */
+.popup {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+}
+.popup-content {
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    animation: float 5s linear infinite;
+}
+@keyframes float {
+    to { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Fireworks */
+.firework {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    background: yellow;
+    border-radius: 50%;
+    animation: explode 1s ease-out forwards;
+}
+@keyframes explode {
+    to {
+        transform: scale(10);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>❤️ For My Love Pratikshya ❤️</h1>
+
+<div class="card">
+
+<!-- Typing message -->
+<div id="typing"></div>
+
+<!-- Gift -->
+<div class="gift" onclick="showGift()"></div>
+<div class="message" id="giftMessage">
+    🎁 You are my most precious gift, Pratikshya ❤️
+</div>
+
+<!-- Proposal -->
+<button onclick="openProposal()">💍 Will You Be Mine Forever?</button>
+
+</div>
+
+<!-- Proposal popup -->
+<div class="popup" id="proposal">
+    <div class="popup-content">
+        <h2>Pratikshya ❤️</h2>
+        <p>Will you be mine forever?</p>
+        <button onclick="yes()">Yes 💖</button>
+        <button onmouseover="moveNo(event)">No 😜</button>
+    </div>
+</div>
+
+<!-- Song -->
+<div>
+<iframe width="90%" height="200"
+src="https://www.youtube.com/embed/hoNb6HuNmU0?autoplay=1&mute=1&loop=1&playlist=hoNb6HuNmU0"
+allow="autoplay"></iframe>
+</div>
+
+<script>
+
+/* Typing effect */
+let text = "Dear Pratikshya...\nYou are my happiness, my peace, my everything ❤️\nI love you forever 💖";
+let i = 0;
+function typing() {
+    if(i < text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 50);
+    }
+}
+typing();
+
+/* Gift */
+function showGift(){
+    document.getElementById("giftMessage").style.display="block";
+}
+
+/* Proposal */
+function openProposal(){
+    document.getElementById("proposal").style.display="flex";
+}
+
+function yes(){
+    alert("I Love You Pratikshya ❤️ Forever 💖");
+    fireworks();
+}
+
+function moveNo(e){
+    let btn = e.target;
+    btn.style.position="absolute";
+    btn.style.left=Math.random()*80+"%";
+    btn.style.top=Math.random()*80+"%";
+}
+
+/* Hearts */
+setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+},300);
+
+/* Fireworks */
+function fireworks(){
+    for(let i=0;i<20;i++){
+        let f=document.createElement("div");
+        f.className="firework";
+        f.style.left=Math.random()*100+"vw";
+        f.style.top=Math.random()*100+"vh";
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),1000);
+    }
+}
+</script>
+
+</body>
+</html>
